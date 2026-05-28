@@ -52,9 +52,9 @@ def fetch_stock_data(ticker, start, end):
         if df.empty:
             return None, "未找到数据，请检查代码或起止日期是否为有效交易日。"
             
-        # 安全获取期初和期末数据 (强制转为 float，兼容性更强)
-        start_price = float(df['Close'].iloc[0])
-        end_price = float(df['Close'].iloc[-1])
+# 安全获取期初和期末数据 (兼容 yfinance 最新版的 MultiIndex 格式)
+        start_price = float(df['Close'].values.flatten()[0])
+        end_price = float(df['Close'].values.flatten()[-1])
         
         # 获取股票名称 (增加严格的容错，防止 yfinance.info 在云端卡死)
         name = ticker
